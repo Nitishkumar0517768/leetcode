@@ -1,4 +1,4 @@
-// Last updated: 4/14/2026, 1:51:44 PM
+// Last updated: 11/30/2026, 5:03:18 PM
 1class Solution {
 2public:
 3    int lengthOfLastWord(string s) {
@@ -9,7 +9,7 @@
 8                count++;
 9            }
 10            if(s[i] == ' ' && count > 0){
-11                return count;
+11                break;
 12            }
 13        }
 14        return count;
