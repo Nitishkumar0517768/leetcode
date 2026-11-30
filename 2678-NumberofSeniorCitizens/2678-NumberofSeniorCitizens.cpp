@@ -1,14 +1,17 @@
-// Last updated: 5/14/2026, 9:41:03 AM
+// Last updated: 11/30/2026, 5:28:19 PM
 1class Solution {
 2public:
 3    int countSeniors(vector<string>& details) {
-4        int count = 0;
+4        int ans = 0;
 5
 6        for(int i=0; i<details.size(); i++){
-7            int year = (details[i][11] - '0')*10 + (details[i][12] - '0');
-8            cout << year << endl;
-9            if(year > 60) count++; 
-10        }
-11        return count;
-12    }
-13};
+7            string res = details[i].substr(11,2);
+8            int age = stoi(res);
+9
+10            if(age > 60){
+11                ans++;
+12            }
+13        }
+14        return ans;
+15    }
+16};
