@@ -1,20 +1,28 @@
-// Last updated: 5/8/2026, 10:03:57 AM
+// Last updated: 12/2/2026, 4:45:13 PM
 1class Solution {
 2public:
 3    bool isPerfectSquare(int num) {
-4        long long int sqrt = 1;
-5
-6        if(num == 1) return true;
-7
-8        for( long int i=1; i<=num/2; i++){
-9            sqrt = i*i;
-10
-11            if(sqrt == num) return true;
-12
-13            if(sqrt > num) return false;
-14
-15            sqrt = 0;
-16        }
-17        return false;
-18    }
-19};
+4        int low = 0;
+5        int high = num;
+6
+7        while(low <= high){
+8            
+9            int mid = low + (high - low)/2;
+10            long long sqr = 1LL* mid * mid;
+11            
+12            // if(low == high) break;
+13
+14            if(sqr == num){
+15                return true;
+16            }
+17            else if(sqr > num){
+18                high = mid - 1;
+19            }
+20            else{
+21                low = mid + 1;
+22            }
+23        }
+24
+25        return false;
+26    }
+27};
