@@ -1,4 +1,4 @@
-// Last updated: 12/4/2026, 10:13:06 AM
+// Last updated: 12/9/2026, 5:43:27 PM
 1/**
 2 * Definition for a binary tree node.
 3 * struct TreeNode {
@@ -14,20 +14,19 @@
 13public:
 14    vector<int> ans;
 15
-16    void preorder(TreeNode* root) {
-17        if(root == NULL) {
+16    void preorder(TreeNode* root){
+17        if(root == nullptr){
 18            return;
 19        }
 20
 21        ans.push_back(root->val);
-22
-23        preorder(root->left);
-24
-25        preorder(root->right);
-26    }
-27
-28    vector<int> preorderTraversal(TreeNode* root) {
-29        preorder(root);
-30        return ans;
-31    }
-32};
+22        preorder(root->left);
+23        preorder(root->right);
+24    }
+25
+26    vector<int> preorderTraversal(TreeNode* root) {
+27        preorder(root);
+28
+29        return ans;
+30    }
+31};
