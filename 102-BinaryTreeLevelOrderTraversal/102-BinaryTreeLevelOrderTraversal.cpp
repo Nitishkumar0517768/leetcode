@@ -1,4 +1,4 @@
-// Last updated: 12/15/2026, 9:41:10 AM
+// Last updated: 12/15/2026, 9:46:29 AM
 1/**
 2 * Definition for a binary tree node.
 3 * struct TreeNode {
@@ -23,9 +23,9 @@
 22        q.push(root);
 23
 24        while(!q.empty()){
-25            int n = q.size();
-26            vector<int> temp;
-27
+25            vector<int> temp;
+26            int n = q.size();
+27            
 28            for(int i=0; i<n; i++){
 29                TreeNode* curr = q.front();
 30                q.pop();
@@ -35,14 +35,12 @@
 34                if(curr->left != nullptr){
 35                    q.push(curr->left);
 36                }
-37
-38                if(curr->right != nullptr){
-39                    q.push(curr->right);
-40                }
-41            }
-42            ans.push_back(temp);
-43        }
-44
-45        return ans;
-46    }
-47};
+37                if(curr->right != nullptr){
+38                    q.push(curr->right);
+39                }
+40            }
+41            ans.push_back(temp);
+42        }
+43        return ans;
+44    }
+45};
